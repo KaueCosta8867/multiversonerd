@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Multiverso Nerd — Fórum de Marvel, DC e muito mais</title>
+<style>
+:root{--bg:#f5f6fa;--surface:#fff;--text:#14161f;--muted:#5d6376;--border:#e1e4ee;--red:#d6202f;--blue:#1d4ed8;--gold:#b7791f;--hero:#101326;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e18;--surface:#151929;--text:#eceef6;--muted:#9aa1b8;--border:#262b42;--red:#ff4a58;--blue:#6b9bff;--gold:#f0b44c;--hero:#12162b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0e18;--surface:#151929;--text:#eceef6;--muted:#9aa1b8;--border:#262b42;--red:#ff4a58;--blue:#6b9bff;--gold:#f0b44c;--hero:#12162b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{display:flex;align-items:center;gap:10px;height:68px}
+.logo{display:flex;flex:none}.logo img{height:56px;width:auto;display:block}
+nav{display:flex;gap:6px;flex:1;justify-content:flex-end}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 14px;border-radius:10px;color:var(--muted);font-size:.65rem;line-height:1}
+nav a svg{width:24px;height:24px}nav a span{display:none}
+@media(min-width:560px){nav a span{display:block}}
+nav a.on{background:var(--bg);color:var(--text);font-weight:700}
+#nacc.in svg{color:var(--red)}
+@media(max-width:480px){nav{gap:0;min-width:0;overflow-x:auto}nav a{padding:7px 6px}.logo img{height:46px}}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:9px 16px;border:0;border-radius:10px;font:inherit;font-weight:700;font-size:.9rem;white-space:nowrap;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.cta{background:linear-gradient(90deg,var(--red),#7a1fa2);color:#fff}
+.cta .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px;font-size:.9rem}
+.cta .btn{background:#fff;color:#14161f;padding:6px 14px}
+.hero{background:linear-gradient(135deg,var(--hero),#2a1030);color:#fff;padding:32px 0}
+.hero h1{font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.03em}
+.hero p{max-width:540px;color:#c9cde0;margin:0 0 10px}
+h2{font-size:1.15rem;margin:22px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:99px;padding:6px 14px;font:inherit;font-size:.85rem;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.layout{display:grid;grid-template-columns:1fr 290px;gap:20px;margin-top:14px}
+.layout aside{margin-top:46px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.layout aside{margin-top:0}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.topic{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);align-items:center}
+.topic:last-child{border:0}
+.topic:hover{background:var(--bg)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--c);flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem}
+.topic h4{margin:0;font-size:.95rem}
+.topic span{font-size:.78rem;color:var(--muted)}
+.tag{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:99px;color:var(--c);margin-right:6px;border:1px solid var(--border)}
+.count{margin-left:auto;font-size:.8rem;color:var(--muted);white-space:nowrap}
+aside .panel{padding:16px;margin-bottom:16px}
+aside h3{margin:0 0 10px;font-size:1rem}
+.join{background:linear-gradient(135deg,var(--red),#7a1fa2);color:#fff;border:0}
+.join p{font-size:.88rem;margin:0 0 12px}
+.join .btn{background:#fff;color:#14161f}
+.back{display:inline-block;margin-top:18px;color:var(--muted);font-size:.9rem}
+.post{padding:18px}
+.post h1{font-size:1.4rem;margin:6px 0}
+.post .body{white-space:pre-wrap;margin:12px 0 0}
+.meta{font-size:.8rem;color:var(--muted)}
+.cm{padding:12px 16px;border-bottom:1px solid var(--border)}
+.cm p{margin:2px 0 0;white-space:pre-wrap}
+.cm small{color:var(--muted)}
+.empty{padding:16px;color:var(--muted);font-size:.9rem;margin:0}
+input,textarea,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit}
+textarea{min-height:80px;resize:vertical}
+.cform{padding:14px 16px;display:grid;gap:8px;justify-items:end}
+.send{display:flex;gap:8px;margin-top:10px}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto}
+.b{max-width:80%;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:8px 12px;white-space:pre-wrap;align-self:flex-start}
+.b small{display:block;font-size:.7rem;color:var(--muted)}
+.b.me{align-self:flex-end;background:var(--blue);border-color:var(--blue);color:#fff}
+.b.me small{color:#dbe6ff}
+.lb{display:block;font-size:.8rem;color:var(--muted);margin:12px 0 4px}
+.err{color:var(--red);font-size:.85rem;margin:8px 0}
+.reg{padding:18px;max-width:460px;margin:18px auto}.reg h2{margin-top:0}
+.prof{display:flex;gap:14px;align-items:center;padding:16px;margin-top:18px}
+.lnk{background:none;border:0;color:var(--blue);font:inherit;font-size:.82rem;cursor:pointer;padding:0}.alt{display:flex;justify-content:space-between;gap:10px;margin-top:16px}.terms{max-height:60vh;overflow-y:auto;font-size:.88rem}.terms h4{margin:12px 0 2px}.terms p{margin:0}
+.pimg{max-width:100%;max-height:420px;border-radius:12px;display:block;margin-top:10px}.b .pimg{margin:6px 0 2px;max-height:260px}
+.att{display:grid;place-items:center;padding:0 12px;cursor:pointer;flex:none}.att.has{background:var(--blue);border-color:var(--blue);color:#fff}.att input{display:none}
+img.av{object-fit:cover;background:var(--border)}
+.nw{padding:16px;margin-bottom:12px}.nw h3{margin:8px 0 6px;font-size:1.02rem}.nw p{margin:0 0 8px}.nw .src{color:var(--blue);font-size:.85rem}
+.qo{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px;font:inherit;cursor:pointer}.qo:disabled{cursor:default;opacity:1}.qo.ok{background:#1f9d55;border-color:#1f9d55;color:#fff}.qo.no{background:var(--red);border-color:var(--red);color:#fff}
+.qb{border-top:1px solid var(--border);margin-top:14px;padding-top:12px}.qb>input{margin-top:6px}.qr{display:flex;gap:8px;align-items:center;margin-top:6px}.qr input[type=radio]{width:auto;flex:none}
+#app>.chips:first-child{margin-top:18px}
+dialog{border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);width:min(440px,92vw);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{margin:0 0 12px}
+dialog label{display:block;font-size:.8rem;color:var(--muted);margin:10px 0 4px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+#fb{margin-top:28px}.fbx{padding:18px}
+.stars{display:flex;gap:2px}.stars button{background:none;border:0;font-size:2rem;line-height:1;color:var(--border);cursor:pointer;padding:0 2px}.stars button.on{color:var(--gold)}
+#fbSum{font-size:1.05rem;font-weight:700;margin:4px 0 12px}
+#fbOwn{margin-top:18px;border-top:1px solid var(--border);padding-top:12px}#fbF textarea{min-height:64px}
+#fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#fab .main{width:58px;height:58px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .2s}
+#fab.open .main{transform:rotate(45deg)}
+#fab .opts{display:flex;flex-direction:column;gap:12px;align-items:flex-end;opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}
+#fab.open .opts{opacity:1;transform:none;pointer-events:auto}
+.mini{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;color:var(--text)}
+.mini span{background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.mini i{width:46px;height:46px;border-radius:50%;background:#2f5fd8;color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.mini.g i{background:#7a1fa2}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:#14161f;color:#fff;padding:10px 16px;border-radius:10px;font-size:.88rem;z-index:20;max-width:90vw}
+footer{margin-top:36px;padding:24px 0 96px;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#home" aria-label="Multiverso Nerd" title="Multiverso Nerd"><img src="data:image/png;base64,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" alt="Multiverso Nerd" width="300" height="173"></a>
+<nav><a href="#home" data-r="home post" title="Posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M18 8h2v10a2 2 0 0 1-2 2"/><path d="M8 8h6M8 12h6M8 16h4"/></svg><span>Posts</span></a><a href="#noticias" data-r="noticias" title="Notícias" aria-label="Notícias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span>Notícias</span></a><a href="#jogos" data-r="jogos quiz criarquiz" title="Minigames" aria-label="Minigames"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="14" r="1"/></svg><span>Minigames</span></a><a href="#grupos" data-r="grupos grupo" title="Grupos" aria-label="Grupos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Grupos</span></a><a href="#msg" data-r="msg" title="Mensagens" aria-label="Mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Mensagens</span></a><a href="#conta" id="nacc" data-r="conta cadastro" title="Conta" aria-label="Conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Conta</span></a></nav>
+</div></header>
+<div class="cta" id="cta" hidden><div class="wrap"><span>Crie sua conta grátis para postar, comentar e conversar com a galera.</span><a class="btn" href="#conta">Criar conta</a></div></div>
+
+<section class="hero" id="hero"><div class="wrap">
+<h1>O lugar onde os fãs de heróis se encontram.</h1>
+<p>Debata teorias, filmes, séries e HQs de Marvel, DC, Invencível e muito mais.</p>
+<small>Multiverso Nerd · comunidade de fãs de heróis</small>
+</div></section>
+
+<main class="wrap" id="app"></main>
+
+<div id="fab"><div class="opts"><button class="mini g" data-act="newgroup" aria-label="Criar grupo"><span>Novo grupo</span><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i></button><button class="mini" data-act="newpost" aria-label="Criar post"><span>Novo post</span><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></i></button></div><button class="main" data-act="fab" aria-label="Criar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<dialog id="dlg"></dialog>
+<div id="toast" hidden></div>
+
+<section class="wrap" id="fb"><div class="panel fbx"><h2 style="margin-top:0">Sua opinião sobre o site <button type="button" class="chip" id="fbTg" data-act="fbtoggle" aria-expanded="true">Minimizar</button></h2><div id="fbSum">Carregando avaliações...</div><div id="fbBody">
+<form id="fbF" hidden><div class="stars" id="stars" role="group" aria-label="Nota"><button type="button" data-s="1" aria-label="1 estrela">★</button><button type="button" data-s="2" aria-label="2 estrelas">★</button><button type="button" data-s="3" aria-label="3 estrelas">★</button><button type="button" data-s="4" aria-label="4 estrelas">★</button><button type="button" data-s="5" aria-label="5 estrelas">★</button></div>
+<label class="lb">O que você gostou?</label><textarea name="good" maxlength="1000"></textarea>
+<label class="lb">O que não gostou ou melhoraria?</label><textarea name="bad" maxlength="1000"></textarea>
+<label class="lb">O que gostaria de ver no site?</label><textarea name="wish" maxlength="1000"></textarea>
+<p class="meta">Seu texto é privado: só o dono do site vê. Publicamente aparecem apenas a quantidade de avaliações e a nota média.</p><button class="btn" id="fbBtn">Enviar feedback</button></form>
+<p class="meta" id="fbMsg"></p><div id="fbOwn" hidden></div></div></div></section>
+<footer><div class="wrap"><span id="meN"></span></div></footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/*SUPA*/
+const sb=supabase.createClient(SB_URL,SB_KEY);
+let REC=/type=recovery/.test(location.hash+location.search),RERR=/error_code=|error=access_denied/.test(location.hash+location.search),RMSG=RERR?'Esse link expirou ou já foi usado. Peça um novo link.':'';
+const rowDoc=r=>({id:r.id,exists:true,data:()=>r.data});
+function Q(col,fl,od){return{
+where(f,op,v){return Q(col,[...fl,[f,v]],od)},
+orderBy(f,d){return Q(col,fl,[f,d])},
+doc(id){return D(col,id)},
+async get(){let q=sb.from('docs').select('id,data').eq('col',col);for(const [f,v] of fl)q=q.eq('data->>'+f,String(v));if(od)q=q.order('data->>'+od[0],{ascending:od[1]!=='desc'});const {data,error}=await q;if(error)throw error;return{docs:(data||[]).map(rowDoc)}},
+onSnapshot(cb,err){let on=true,t;const run=async()=>{try{const s=await this.get();if(on)cb(s)}catch(e){if(on&&err)err(e)}};run();
+const ch=sb.channel('c'+col+Math.random().toString(36).slice(2)).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'col=eq.'+col},()=>{clearTimeout(t);t=setTimeout(run,250)}).subscribe();
+const iv=setInterval(run,30000);return()=>{on=false;clearInterval(iv);sb.removeChannel(ch)}}}}
+const D=(col,id)=>({
+async get(){const {data,error}=await sb.from('docs').select('id,data').eq('col',col).eq('id',id).maybeSingle();if(error)throw error;return data?{exists:true,id,data:()=>data.data}:{exists:false,id,data:()=>undefined}},
+async set(o){const {error}=await sb.from('docs').upsert({col,id,data:o});if(error)throw error},
+async update(o){const {error}=await sb.rpc('doc_merge',{c:col,i:id,d:o});if(error)throw error},
+async delete(){const {error}=await sb.from('docs').delete().eq('col',col).eq('id',id);if(error)throw error}});
+const DBX={collection:n=>Q(n,[],null),doc:p=>{const [c,...r]=p.split('/');return D(c,r.join('/'))}};
+const ASX={async upload(b){const id=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''),v=/^video\//.test(b.type),ext=v?(b.type==='video/webm'?'webm':'mp4'):'jpg';const {error}=await sb.storage.from('img').upload(id+'.'+ext,b,{contentType:b.type||'image/jpeg'});if(error)throw error;return{id:v?id+'.'+ext:id}}};
+let SESS=null;
+async function ensureProfile(){const m=SESS.user.user_metadata||{},nk=String(m.nick||'');if(!nk)return;const ref=DBX.doc('profiles/'+SESS.user.id),g=await ref.get();if(!g.exists){try{await ref.set({name:nk,lname:nk.toLowerCase().replace(/[^a-z0-9]/g,''),t:Date.now()})}catch(e){}}}
+window.claude={use:async n=>{
+if(n==='db')return DBX;
+if(n==='assets')return SESS?ASX:null;
+if(n==='user'){const {data}=await sb.auth.getSession();SESS=data.session;if(!SESS)return null;
+try{localStorage.setItem('mn.ok.'+SESS.user.id,'1')}catch(e){}
+await ensureProfile();
+return{id:async()=>SESS.user.id,isOwner:async()=>{const {data}=await sb.from('admins').select('uid').maybeSingle();return !!data},can:async()=>true}}
+return null}};
+/*END*/
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,'');
+const nid=()=>Math.random().toString(36).slice(2,10);
+const CATS={marvel:['Marvel','#e62429'],dc:['DC','#1d6ff2'],outros:['Outros heróis','#f0a500'],cinema:['Cinema e séries','#8b3fd9']};
+const ct=k=>CATS[k]||CATS.outros;
+const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'agora':m<60?`há ${m} min`:m<1440?`há ${Math.floor(m/60)} h`:`há ${Math.floor(m/1440)} d`};
+const clamp=n=>Math.max(0,Math.min(5,Math.round(+n||0)));
+let DB=null,UID=null,CW=false,OWN=false,ME=null,F='',PT='posts',dmSub=false,dirty=false,ready=false,MYS=0,LOGGED=false,HASP=false,AV='login',AS=null,FE='';
+const R={posts:[],comments:[],groups:[],gm:[],gmsgs:[],profiles:[],follows:[],ratings:[],dmA:[],dmB:[],fb:[],news:[],quizzes:[],blk:[],reports:[]};
+const byT=(a,b)=>a.t-b.t;
+const nm=u=>{const p=R.profiles.find(q=>q.id===u);return p?(p.anon&&p.id!==UID?'Anônimo':p.name):'Usuário'};
+const anon=n=>{const p=R.profiles.find(q=>q.lname===U(n));return !!(p&&p.anon&&p.id!==UID)};
+const dn=n=>anon(n)?'Anônimo':n;
+const uidOf=n=>(R.profiles.find(q=>q.lname===U(n))||{}).id;
+const blocked=()=>(R.blk.find(x=>x.id==='blocks')||{}).list||[];
+const repGroups=()=>{const o={};R.reports.forEach(d=>Object.entries(d.items||{}).forEach(([pid,x])=>{(o[pid]=o[pid]||[]).push({...x,post:pid,rb:d.rb})}));return o};
+const isB=n=>{const u=uidOf(n);return !!u&&blocked().includes(u)};
+const myF=()=>(R.follows.find(f=>f.id===UID)||{}).list||[];
+const mem=g=>R.gm.filter(m=>m.g===g.id);
+const isM=g=>mem(g).some(m=>m.uid===UID);
+const nf=()=>'<p class="empty">Não encontrado.</p>';
+const gate=h=>ME?h:'<p class="empty"><a href="#conta"><b>Entre ou cadastre-se</b></a> para participar.</p>';
+const bub=m=>`<div class="b ${m.by===ME?'me':''}"><small>${esc(dn(m.by))} · ${ago(m.t)}</small>${pic(m)}${esc(m.txt||'')}</div>`;
+const card=p=>{const c=ct(p.cat);return `<a class="topic" href="#post-${p.id}" style="--c:${c[1]}">${avh(p.uid,p.by)}<div><h4><span class="tag">${c[0]}</span>${esc(p.title)}</h4><span>por ${esc(dn(p.by))} · ${ago(p.t)}</span></div><div class="count">${R.comments.filter(x=>x.post===p.id).length} resp.</div></a>`};
+const gcard=g=>{const c=ct(g.cat);return `<a class="topic" href="#grupo-${g.id}" style="--c:${c[1]}"><div class="av">${esc(g.name[0]).toUpperCase()}</div><div><h4><span class="tag">${c[0]}</span>${g.kind==='closed'?'🔒 ':''}${esc(g.name)}</h4><span>${esc(g.desc)}</span></div><div class="count">${mem(g).length} membros${isM(g)?' ✓':''}</div></a>`};
+const conv=()=>{const m=new Map();[...R.dmA,...R.dmB].forEach(x=>m.set(x.id,x));const o={};[...m.values()].sort(byT).forEach(x=>{const me=x.a===U(ME),k=me?x.b:x.a;{const nx=me?x.to:x.by;if(!isB(nx))(o[k]=o[k]||{name:dn(nx),msgs:[]}).msgs.push(x)}});return o};
+
+function vHome(){
+const l=R.posts.filter(p=>(!F||p.cat===F)&&!isB(p.by)).sort((a,b)=>b.t-a.t);
+const top=[...R.groups].sort((a,b)=>mem(b).length-mem(a).length).slice(0,3);
+return `<div class="chips"><button class="chip ${F?'':'on'}" data-act="filter" data-v="">Tudo</button>${Object.entries(CATS).map(([k,c])=>`<button class="chip ${F===k?'on':''}" data-act="filter" data-v="${k}">${c[0]}</button>`).join('')}</div>
+<div class="layout"><div><h2>Tópicos recentes</h2><div class="panel">${l.map(card).join('')||'<p class="empty">Nenhum post ainda. Seja o primeiro a publicar!</p>'}</div></div>
+<aside>${ME?'':'<div class="panel join"><h3>Participe</h3><p>Cadastre-se para publicar, comentar e conversar com a galera.</p><a class="btn" href="#conta">Entrar ou cadastrar</a></div>'}
+<div class="panel"><h3>Grupos em alta</h3>${top.map(g=>`<p style="margin:0 0 8px"><a href="#grupo-${g.id}"><b>${esc(g.name)}</b></a><br><span class="meta">${mem(g).length} membros</span></p>`).join('')||'<p class="meta" style="margin:0">Nenhum grupo ainda.</p>'}</div>
+</aside></div>`}
+
+function vPost(id){const p=R.posts.find(x=>x.id===id);if(!p||isB(p.by))return nf();const c=ct(p.cat),cm=R.comments.filter(x=>x.post===id&&!isB(x.by)).sort(byT);
+const fl=p.uid===UID||anon(p.by)?'':myF().includes(p.uid)?` · <button class="chip on" data-act="unfollow" data-v="${esc(p.uid)}">Seguindo</button>`:` · <button class="chip" data-act="follow" data-v="${esc(p.uid)}">Seguir</button>`;
+return `<a class="back" href="#home">← Início</a><div class="panel post" style="margin-top:10px;--c:${c[1]}"><span class="tag">${c[0]}</span><h1>${esc(p.title)}</h1><div class="meta">por ${anon(p.by)?'<b>Anônimo</b>':`<a href="#perfil-${U(p.by)}"><b>${esc(p.by)}</b></a>`} · ${ago(p.t)}${fl}${p.uid===UID?'':` · <button class="lnk" data-act="report" data-v="${p.id}">Denunciar</button>`}${p.uid===UID||OWN?` · <button class="lnk" data-act="delpost" data-v="${p.id}">Excluir post</button>`:''}</div><p class="body">${esc(p.body)}</p>${pic(p)}</div>
+<h2>${cm.length} comentários</h2><div class="panel">${cm.map(m=>`<div class="cm"><b>${esc(dn(m.by))}</b> <small>${ago(m.t)}</small><p>${esc(m.txt)}</p></div>`).join('')||'<p class="empty">Seja o primeiro a comentar.</p>'}${gate(`<form class="cform" data-f="c" data-id="${p.id}"><textarea name="t" placeholder="Escreva um comentário..." required></textarea><button class="btn">Comentar</button></form>`)}</div>`}
+
+function vGroups(){return `<h2>Grupos</h2><div class="panel">${[...R.groups].sort((a,b)=>b.t-a.t).map(gcard).join('')||'<p class="empty">Nenhum grupo ainda. Toque no botão + para criar o primeiro.</p>'}</div>`}
+
+function vGroup(id){const g=R.groups.find(x=>x.id===id);if(!g)return nf();const im=isM(g),cl=g.kind==='closed',ms=mem(g),msgs=R.gmsgs.filter(m=>m.g===id&&!isB(m.by)).sort(byT);
+const head=`<a class="back" href="#grupos">← Grupos</a><h2>${cl?'🔒 ':''}${esc(g.name)}${im?` <button class="btn ghost" data-act="leave" data-v="${g.id}">Sair</button>`:cl?'':` <button class="btn" data-act="join" data-v="${g.id}">Entrar no grupo</button>`}${g.by===ME||OWN?` <button class="lnk" data-act="delgroup" data-v="${g.id}">Excluir grupo</button>`:''}</h2>`;
+if(cl&&!im)return head+`<p class="meta">${esc(g.desc)} · ${ms.length} membros</p><div class="panel post"><p style="margin:0 0 10px">Este é um grupo fechado. Digite a senha para entrar.</p>${ME?`<form class="send" data-f="gjoin" data-id="${g.id}" style="margin-top:0"><input name="t" type="password" placeholder="Senha do grupo" autocomplete="off"><button class="btn">Entrar</button></form><p class="err" id="gerr"></p>`:gate('')}</div>`;
+return head+`<p class="meta">${esc(g.desc)} · ${ms.length} membros: ${ms.map(m=>esc(dn(m.u))).join(', ')}</p><div class="panel chat" id="chat">${msgs.map(bub).join('')||'<p class="empty">Nenhuma mensagem ainda.</p>'}</div>${im?`<form class="send" data-f="g" data-id="${g.id}">${ATT}<input name="t" placeholder="Mensagem para o grupo..." autocomplete="off"><button class="btn">Enviar</button></form>`:'<p class="empty">Entre no grupo para participar da conversa.</p>'}`}
+function vMsgs(id){
+if(!ME)return '<h2>Mensagens</h2>'+gate('');
+const cv=conv();
+if(id){const tp=R.profiles.find(p=>p.lname===id);if(tp&&blocked().includes(tp.id))return `<a class="back" href="#msg">← Conversas</a><p class="empty">Você bloqueou este usuário. <button class="lnk" data-act="unblock" data-v="${esc(tp.id)}">Desbloquear</button></p>`;const d=cv[id]||{name:dn((tp||{}).name||id),msgs:[]};
+return `<a class="back" href="#msg">← Conversas</a><h2>${esc(d.name)}${tp?` <button class="lnk" data-act="block" data-v="${esc(tp.id)}">Bloquear</button>`:''}</h2><div class="panel chat" id="chat">${d.msgs.map(bub).join('')||'<p class="empty">Diga olá!</p>'}</div><form class="send" data-f="d" data-id="${esc(id)}">${ATT}<input name="t" placeholder="Mensagem privada..." autocomplete="off"><button class="btn">Enviar</button></form>`}
+const last=d=>d.msgs[d.msgs.length-1].t,ks=Object.keys(cv).sort((a,b)=>last(cv[b])-last(cv[a]));
+return `<h2>Conversas privadas</h2><form class="send" data-f="nd"><input name="t" placeholder="Nome de usuário para conversar" required><button class="btn">Nova conversa</button></form><p class="err" id="nderr"></p>
+<div class="panel" style="margin-top:12px">${ks.map(k=>{const d=cv[k],m=d.msgs[d.msgs.length-1];return `<a class="topic" href="#msg-${k}" style="--c:var(--blue)">${avh((R.profiles.find(p=>p.lname===k)||{}).id,d.name)}<div><h4>${esc(d.name)}</h4><span>${esc((m.txt||'Imagem').slice(0,60))}</span></div><div class="count">${ago(m.t)}</div></a>`}).join('')||'<p class="empty">Nenhuma conversa ainda.</p>'}</div>
+<h2>Seus grupos</h2><div class="panel">${R.groups.filter(isM).map(gcard).join('')||'<p class="empty">Você ainda não participa de grupos.</p>'}</div>`}
+
+function vCad(){
+if(!DB)return '<div class="panel reg"><h2>Entrar</h2><p>Serviço indisponível no momento.</p></div>';
+const pw=(n,l,a)=>`<label class="lb">${l}</label><input name="${n}" type="password" autocomplete="${a}">`;
+const tm='<div class="lb"><label><input type="checkbox" name="ok" style="width:auto"> Li e aceito os </label><button type="button" class="lnk" style="text-decoration:underline" data-act="terms">termos de uso</button></div>';
+const em='<label class="lb">E-mail</label><input name="e" type="email" autocomplete="email">',bk='<p class="err" id="err">'+RMSG+'</p>';
+if(AV==='reg')return `<form class="panel reg" data-f="reg" novalidate><h2>Criar conta</h2><label class="lb">Apelido (3 a 20 letras ou números)</label><input name="u" maxlength="20" autocomplete="username">${em}${pw('p','Senha (mínimo 8 caracteres, com letras e números)','new-password')}${pw('p2','Confirmar senha','new-password')}<label class="lb">Data de nascimento (idade mínima: 15 anos)</label><input name="d" type="date" max="${new Date().toISOString().slice(0,10)}">${tm}${bk}<button class="btn" style="width:100%">Criar conta</button><div class="alt"><button type="button" class="lnk" data-act="av" data-v="login">Já tenho conta</button></div></form>`;
+if(AV==='forgot')return `<form class="panel reg" data-f="forgot" novalidate><h2>Redefinir senha</h2><p class="meta">Digite o e-mail da sua conta. Enviaremos um link para você criar uma nova senha.</p>${em}${bk}<button class="btn" style="width:100%">Enviar link</button><div class="alt"><button type="button" class="lnk" data-act="av" data-v="login">Voltar para entrar</button></div></form>`;
+if(AV==='recover')return `<form class="panel reg" data-f="recover" novalidate><h2>Criar nova senha</h2>${pw('p','Nova senha (mínimo 8 caracteres, com letras e números)','new-password')}${pw('p2','Confirmar nova senha','new-password')}${bk}<button class="btn" style="width:100%">Salvar nova senha</button></form>`;
+return `<form class="panel reg" data-f="login" novalidate><h2>Entrar</h2>${em}${pw('p','Senha','current-password')}${tm}${bk}<button class="btn" style="width:100%">Entrar</button><div class="alt"><button type="button" class="lnk" data-act="av" data-v="forgot">Esqueci a senha</button><button type="button" class="lnk" data-act="av" data-v="reg">Eu não tenho conta</button></div></form>`}
+
+function vConta(){
+if(REC||!ME)return vCad();
+const bio=(R.profiles.find(p=>p.id===UID)||{}).bio||'';
+const mine=R.posts.filter(p=>p.uid===UID).sort((a,b)=>b.t-a.t),fo=myF(),bk=blocked(),rp=repGroups(),fr=R.follows.filter(f=>f.id!==UID&&(f.list||[]).includes(UID)).map(f=>f.id),gs=R.groups.filter(isM);
+const per=(u,x)=>`<div class="topic" style="--c:var(--blue)">${avh(u,nm(u))}<div><h4>${esc(nm(u))}</h4></div>${x?`<button class="chip" style="margin-left:auto" data-act="unfollow" data-v="${esc(u)}">Deixar de seguir</button>`:''}</div>`;
+const B={posts:mine.map(card).join('')||'<p class="empty">Você ainda não publicou nada. Toque no botão + para criar um post.</p>',followers:fr.map(u=>per(u,0)).join('')||'<p class="empty">Ninguém te segue ainda.</p>',following:fo.map(u=>per(u,1)).join('')||'<p class="empty">Você ainda não segue ninguém. Toque em Seguir dentro de um post.</p>',groups:gs.map(gcard).join('')||'<p class="empty">Você ainda não participa de grupos.</p>',blocked:bk.map(u=>{const n=(R.profiles.find(q=>q.id===u)||{}).name||'Usuário';return `<div class="topic" style="--c:var(--blue)"><div class="av">${esc(n[0]).toUpperCase()}</div><div><h4>${esc(n)}</h4></div><button class="chip" style="margin-left:auto" data-act="unblock" data-v="${esc(u)}">Desbloquear</button></div>`}).join('')||'<p class="empty">Você não bloqueou ninguém.</p>',reports:Object.entries(rp).sort((a,b)=>b[1].length-a[1].length).map(([pid,l])=>{const p=R.posts.find(x=>x.id===pid);return `<div class="cm"><b>${p?esc(p.title):'Post já removido'}</b> <small>${l.length} denúncia(s)${p?' · autor '+esc(p.by):''}</small>${l.map(x=>`<p>• ${esc(x.reason)}${x.note?': '+esc(x.note):''}</p>`).join('')}<div style="margin-top:6px;display:flex;gap:12px">${p?`<a class="lnk" href="#post-${pid}">Ver post</a><button class="lnk" data-act="delpost" data-v="${pid}">Excluir post</button>`:''}<button class="lnk" data-act="dismiss" data-v="${pid}">Dispensar</button></div></div>`}).join('')||'<p class="empty">Nenhuma denúncia.</p>'};
+return `<div class="panel prof">${avh(UID,ME,' style="--c:var(--red);width:64px;height:64px;font-size:1.6rem"')}<div style="min-width:0"><h2 style="margin:0">${esc(ME)}</h2>${bio?`<p class="meta" style="white-space:pre-wrap;margin:4px 0 0">${esc(bio)}</p>`:''}</div><div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn ghost" data-act="editp">Editar perfil</button><button class="btn ghost" data-act="logout">Sair</button></div></div>
+<div class="chips" style="margin-top:14px">${[['posts','Posts',mine.length],['followers','Seguidores',fr.length],['following','Seguindo',fo.length],['groups','Grupos',gs.length],['blocked','Bloqueados',bk.length],...(OWN?[['reports','Denúncias',Object.keys(rp).length]]:[])].map(([k,l,n])=>`<button class="chip ${PT===k?'on':''}" data-act="ptab" data-v="${k}">${l} · ${n}</button>`).join('')}</div>
+<div class="panel" style="margin-top:12px">${B[PT]}</div>`}
+
+function vPerfil(id){const pr=R.profiles.find(p=>p.lname===id);if(!pr)return nf();if(pr.id===UID&&ME)return vConta();if(pr.anon)return '<a class="back" href="#home">← Início</a><p class="empty">Este perfil é anônimo.</p>';
+const l=R.posts.filter(p=>p.uid===pr.id).sort((a,b)=>b.t-a.t),bl=pr.id===UID?'':blocked().includes(pr.id)?`<button class="lnk" data-act="unblock" data-v="${esc(pr.id)}">Desbloquear</button>`:`<button class="lnk" data-act="block" data-v="${esc(pr.id)}">Bloquear</button>`,fl=pr.id===UID?'':myF().includes(pr.id)?`<button class="btn ghost" data-act="unfollow" data-v="${esc(pr.id)}">Seguindo</button>`:`<button class="btn" data-act="follow" data-v="${esc(pr.id)}">Seguir</button>`;
+return `<a class="back" href="#home">← Início</a><div class="panel prof">${avh(pr.id,pr.name,' style="--c:var(--blue);width:64px;height:64px;font-size:1.6rem"')}<div style="min-width:0"><h2 style="margin:0">${esc(pr.name)}</h2>${pr.bio?`<p class="meta" style="white-space:pre-wrap;margin:4px 0 0">${esc(pr.bio)}</p>`:''}</div><div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">${fl}${bl}</div></div><h2>Posts</h2><div class="panel">${l.map(card).join('')||'<p class="empty">Nenhum post ainda.</p>'}</div>`}
+/*GRP*/async function mkGroup(f){const id=nid(),k=f.kind==='closed'?'closed':'open';if(k==='closed'&&(f.gpw||'').length<4)throw myErr('A senha do grupo precisa ter ao menos 4 caracteres.');
+const {error}=await sb.rpc('create_group',{gid:id,gname:f.name.trim(),gdesc:f.desc.trim(),gcat:f.cat,gkind:k,gpw:f.gpw||''});if(error)throw error;go('grupo-'+id)}
+async function joinClosed(g,pw){const {data,error}=await sb.rpc('join_group',{gid:g.id,gpw:pw});if(error)throw error;return data===true}/*END*/
+async function delGroup(g){const {error}=await sb.rpc('delete_group',{gid:g.id});if(error)throw error}
+const NEWS_FORM=true;
+const NC={cinema:['Cinema','#e62429'],hq:['HQ','#f0a500'],animacao:['Animação','#1d6ff2'],bastidores:['Bastidores','#8b3fd9'],polemica:['Polêmicas','#d6202f']};
+let NF='',QP=null,QB=null;
+const qbNew=()=>({q:'',o:['','','',''],a:0});
+function vNews(){
+const l=R.news.filter(n=>!NF||n.cat===NF).sort((a,b)=>b.t-a.t);
+const up=R.news.length?new Date(Math.max(...R.news.map(n=>+n.t||0))).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}):'';
+return `<h2>Notícias${OWN&&NEWS_FORM?' <button class="btn" data-act="newnews">+ Notícia</button>':''}</h2><p class="meta" style="margin:-6px 0 12px">Resumos do mundo dos super-heróis, com link para a fonte.${up?' Atualizado em '+up+'.':''}</p>
+<div class="chips" style="margin-bottom:12px"><button class="chip ${NF?'':'on'}" data-act="nfilter" data-v="">Tudo</button>${Object.entries(NC).map(([k,c])=>`<button class="chip ${NF===k?'on':''}" data-act="nfilter" data-v="${k}">${c[0]}</button>`).join('')}</div>
+${l.map(n=>{const c=NC[n.cat]||NC.cinema;return `<article class="panel nw" style="--c:${c[1]}"><span class="tag">${c[0]}</span><h3>${esc(n.title)}</h3><p>${esc(n.sum)}</p>${pic(n)}${/^https:\/\//.test(n.url||'')?`<a class="src" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.src||'Fonte')} ↗</a>`:''}${OWN?` <button class="lnk" data-act="newsimg" data-v="${n.id}">${n.img?'trocar imagem':'adicionar imagem'}</button>`:''}${OWN&&NEWS_FORM?` <button class="lnk" data-act="delnews" data-v="${n.id}">remover</button>`:''}</article>`}).join('')||'<p class="empty">Nenhuma notícia ainda.</p>'}`}
+
+function vQuizzes(){const l=R.quizzes.filter(q=>!isB(q.by)).sort((a,b)=>b.t-a.t);
+return `<h2>Quiz <button class="btn" data-act="newquiz">+ Criar quiz</button></h2><p class="meta" style="margin:-6px 0 12px">Teste seus conhecimentos ou crie um quiz para a galera jogar.</p><div class="panel">${l.map(q=>{const c=ct(q.cat);return `<a class="topic" href="#quiz-${q.id}" style="--c:${c[1]}"><div class="av">?</div><div><h4><span class="tag">${c[0]}</span>${esc(q.title)}</h4><span>por ${esc(dn(q.by))} · ${q.qs.length} perguntas</span></div><div class="count">Jogar</div></a>`}).join('')||'<p class="empty">Nenhum quiz ainda. Crie o primeiro!</p>'}</div>`}
+
+function vQuiz(id){const q=R.quizzes.find(x=>x.id===id);if(!q)return nf();
+if(!QP||QP.id!==id)QP={id,i:0,s:0,sel:-1,done:false};
+const n=q.qs.length,P=QP;
+if(P.done){const f=P.s/n;return `<a class="back" href="#jogos">← Quizzes</a><div class="panel post" style="margin-top:10px;text-align:center"><h2 style="justify-content:center;margin-top:0">${esc(q.title)}</h2><h1>${P.s} de ${n}</h1><p>${f>=.8?'Mandou muito bem!':f>=.5?'Nada mal!':'Que tal tentar de novo?'}</p><button class="btn" data-act="qagain">Jogar de novo</button></div>`}
+const x=q.qs[P.i];
+return `<a class="back" href="#jogos">← Quizzes</a><h2>${esc(q.title)}</h2><div class="meta" style="margin-bottom:8px">Pergunta ${P.i+1} de ${n}</div><div class="panel post"><h3 style="margin:0 0 12px">${esc(x.q)}</h3>${x.o.map((o,j)=>`<button class="qo ${P.sel<0?'':j===x.a?'ok':j===P.sel?'no':''}" data-act="qans" data-v="${j}" ${P.sel>=0?'disabled':''}>${esc(o)}</button>`).join('')}${P.sel>=0?`<button class="btn" style="margin-top:8px" data-act="qnext">${P.i+1<n?'Próxima':'Ver resultado'}</button>`:''}</div>`}
+
+function vQuizNew(){
+if(!ME)return '<h2>Criar quiz</h2>'+gate('');
+if(!QB)QB={title:'',cat:'marvel',qs:[qbNew(),qbNew(),qbNew()]};
+return `<a class="back" href="#jogos">← Quizzes</a><h2>Criar quiz</h2><div class="panel post"><label class="lb" style="margin-top:0">Título</label><input data-k="title" maxlength="80" value="${esc(QB.title)}"><label class="lb">Categoria</label><select data-k="cat">${Object.entries(CATS).map(([k,c])=>`<option value="${k}" ${QB.cat===k?'selected':''}>${c[0]}</option>`).join('')}</select>
+${QB.qs.map((x,i)=>`<div class="qb"><b>Pergunta ${i+1}</b>${QB.qs.length>3?` <button type="button" class="lnk" data-act="qdel" data-v="${i}">remover</button>`:''}<input data-k="q" data-i="${i}" maxlength="140" placeholder="Digite a pergunta" value="${esc(x.q)}">${x.o.map((o,j)=>`<div class="qr"><input type="radio" name="a${i}" data-k="a" data-i="${i}" data-j="${j}" ${x.a===j?'checked':''}><input data-k="o" data-i="${i}" data-j="${j}" maxlength="80" placeholder="Alternativa ${j+1}" value="${esc(o)}"></div>`).join('')}<p class="meta" style="margin:6px 0 0">Marque a alternativa correta.</p></div>`).join('')}
+<div class="row" style="justify-content:space-between"><button type="button" class="btn ghost" data-act="qadd" ${QB.qs.length>=10?'disabled':''}>+ Pergunta</button><button type="button" class="btn" data-act="qpub">Publicar quiz</button></div><p class="err" id="qerr"></p></div>`}
+function render(){
+let [r,id]=(location.hash.slice(1)||'home').split('-');if(REC||RERR)r='conta';
+const v={home:vHome,post:vPost,grupos:vGroups,grupo:vGroup,msg:vMsgs,conta:vConta,cadastro:vConta,perfil:vPerfil,noticias:vNews,jogos:vQuizzes,quiz:vQuiz,criarquiz:vQuizNew}[r]||vHome;
+$('#app').innerHTML=!ready?'<p class="empty">Carregando...</p>':!DB?'<p class="empty">O banco de dados não está disponível neste acesso. Abra o site com a sua conta Claude conectada.</p>':v(id);
+$('#hero').hidden=r!=='home';$('#fb').hidden=r!=='home';
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r.split(' ').includes(r)));
+$('#cta').hidden=!ready||!!ME;
+$('#nacc').classList.toggle('in',!!ME);
+$('#meN').innerHTML=ME?`Você está como <b>${esc(ME)}</b>`:'<a href="#conta">Entre ou cadastre-se</a> para participar';
+const ch=$('#chat');if(ch)ch.scrollTop=ch.scrollHeight}
+const inField=()=>{const a=document.activeElement;return a&&a.closest&&a.closest('#app')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)};
+function refresh(){
+const pr=R.profiles.find(p=>p.id===UID);HASP=!!pr;ME=pr&&LOGGED?pr.name:null;
+if(ME&&!dmSub&&DB){dmSub=true;sub('dmA',DB.collection('dms').where('a','==',U(ME)));sub('dmB',DB.collection('dms').where('b','==',U(ME)))}
+drawFb();
+if(inField()||$('#dlg').open){dirty=true;return}
+render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!inField()){dirty=false;render()}},300));
+$('#dlg').addEventListener('close',()=>{if(dirty&&!inField()){dirty=false;render()}});
+function sub(key,q){q.onSnapshot(s=>{R[key]=s.docs.map(d=>({...d.data(),id:d.id}));refresh()},()=>{})}
+function go(h){if(location.hash==='#'+h)render();else location.hash=h}
+const TERMS=`<h3>Termos de uso</h3><div class="terms"><h4>1. Quem pode participar</h4><p>O Multiverso Nerd é para pessoas com 15 anos ou mais. Ao criar uma conta você declara ter a idade mínima.</p><h4>2. Sua conta</h4><p>Use informações verdadeiras e mantenha sua senha em segurança. Você é responsável pela atividade da sua conta.</p><h4>3. Conteúdo e conduta</h4><p>Você é responsável pelo que publica. Não é permitido ofender, ameaçar, assediar ou discriminar, publicar conteúdo sexual, ilegal ou pirata, nem fazer spam. Spoilers devem ser avisados no título.</p><h4>4. Moderação</h4><p>Podemos remover conteúdos e suspender contas que violem estes termos.</p><h4>5. Privacidade</h4><p>Guardamos seu apelido, e-mail e o que você publica ou envia no site. A data de nascimento serve só para confirmar a idade mínima e não é guardada. Não envie senhas ou dados sensíveis em mensagens.</p><h4>6. Marcas</h4><p>Marvel, DC e outros nomes citados pertencem aos seus donos. Este é um site de fãs, sem vínculo oficial.</p><h4>7. Mudanças e contato</h4><p>Estes termos podem mudar. Dúvidas e denúncias: use a seção de feedback no fim da página.</p></div><div class="row"><button type="button" class="btn" id="dx">Fechar</button></div>`;
+function showTerms(){const d=$('#dlg');d.innerHTML=TERMS;$('#dx').onclick=()=>d.close();d.showModal()}
+const AC=()=>DB.collection('data/users/'+UID).doc('acct');
+const EM=/^\S+@\S+\.\S+$/,pwOk=p=>p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p);
+const age=s=>{const d=new Date(s),n=new Date();if(!s||isNaN(d))return -1;let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a};
+async function hp(p,s){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(s),iterations:100000,hash:'SHA-256'},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function setLog(v){if(!v){try{localStorage.removeItem('mn.ok.'+UID)}catch(e){}await sb.auth.signOut();location.hash='home';location.reload()}}
+const ATT='<label class="btn ghost att" title="Enviar imagem" aria-label="Enviar imagem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><input type="file" name="im" accept="image/*,video/*"></label>';
+const isrc=v=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v||'')?v:/^[0-9a-f]{32}$/.test(v||'')?SB_URL+'/storage/v1/object/public/img/'+v+'.jpg':'';
+const vsrc=v=>/^[0-9a-f]{32}(\.(mp4|webm))?$/.test(v||'')?SB_URL+'/storage/v1/object/public/img/'+v:'';
+const pic=m=>(isrc(m.img)?`<img class="pimg" loading="lazy" alt="" src="${isrc(m.img)}">`:'')+(vsrc(m.vid)?`<video class="pimg" controls playsinline preload="metadata" src="${vsrc(m.vid)}"></video>`:'');
+const avh=(u,n,x)=>{const p=R.profiles.find(q=>q.id===u),h=p&&p.anon&&p.id!==UID,s=!h&&p&&isrc(p.pic);return s?`<img class="av" alt="" src="${s}"${x||''}>`:`<div class="av"${x||''}>${h?'?':esc((n||'?')[0]).toUpperCase()}</div>`};
+const myErr=m=>Object.assign(new Error(m),{my:1});
+function shrink(file,max,q){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas'),x=c.getContext('2d');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(),'image/jpeg',q)};im.src=r.result};r.readAsDataURL(file)})}
+async function putImg(file,max){
+if(!file||!file.size)return '';
+if(!/^image\//.test(file.type))throw myErr('Escolha um arquivo de imagem.');
+if(AS){try{return (await AS.upload(await shrink(file,max,.8))).id}catch(e){}}
+let b;try{b=await shrink(file,Math.min(max,640),.6)}catch(e){throw myErr('Não foi possível ler essa imagem.')}
+const d=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+if(d.length>200000)throw myErr('Imagem muito grande. Tente outra.');
+return d}
+async function putVid(file){
+if(!file||!file.size)return '';
+if(!/^video\//.test(file.type))throw myErr('Escolha um arquivo de vídeo.');
+if(file.size>20*1024*1024)throw myErr('O vídeo pode ter no máximo 20 MB.');
+if(!AS)throw myErr('O envio de vídeos não está disponível neste acesso.');
+try{return (await AS.upload(new Blob([file],{type:/webm/.test(file.type)?'video/webm':'video/mp4'}))).id}catch(e){throw myErr('Não foi possível enviar o vídeo agora.')}}
+function setFb(o){$('#fbBody').hidden=!o;const b=$('#fbTg');b.textContent=o?'Minimizar':'Expandir';b.setAttribute('aria-expanded',o);try{localStorage.setItem('mn.fb',o?'1':'0')}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3500)}
+async function W(fn){try{await fn()}catch(e){toast(e&&e.my?e.message:'Não foi possível salvar agora. Tente de novo.')}}
+function need(){if(!DB||!UID||!CW||!ME){go('conta');return false}return true}
+function dlg(title,html,cb,req,ok){const d=$('#dlg');
+d.innerHTML=`<form id="df" novalidate><h3>${title}</h3>${html}<div class="row"><button type="button" class="btn ghost" id="dx">Cancelar</button><button class="btn">${ok||'Publicar'}</button></div></form>`;
+$('#dx').onclick=()=>d.close();
+$('#df').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if((req||Object.keys(f)).some(k=>!String(f[k]||'').trim())){toast('Preencha os campos obrigatórios.');return}d.close();cb(f)};
+d.showModal()}
+const catSel=()=>`<label>Categoria</label><select name="cat">${Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join('')}</select>`;
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b){$('#fab').classList.remove('open');return}e.preventDefault();const a=b.dataset.act,v=b.dataset.v;
+$('#fab').classList.toggle('open',a==='fab'&&!$('#fab').classList.contains('open'));
+if(a==='fab')return;
+if(a==='filter'){F=v;render();return}
+if(a==='ptab'){PT=v;render();return}
+if(a==='av'){AV=v;RMSG='';render();return}
+if(a==='terms'){showTerms();return}
+if(a==='logout'){setLog(false);go('home');return}
+if(a==='fbtoggle'){setFb($('#fbBody').hidden);return}
+if(a==='nfilter'){NF=v;render();return}
+if(a==='qans'){const q=QP&&R.quizzes.find(x=>x.id===QP.id);if(q&&QP.sel<0){QP.sel=+v;if(+v===q.qs[QP.i].a)QP.s++;render()}return}
+if(a==='qnext'){const q=QP&&R.quizzes.find(x=>x.id===QP.id);if(q){if(QP.i+1<q.qs.length){QP.i++;QP.sel=-1}else QP.done=true;render()}return}
+if(a==='qagain'){QP=null;render();return}
+if(a==='newnews'&&OWN&&NEWS_FORM){dlg('Nova notícia',`<label>Título</label><input name="title" maxlength="140"><label>Resumo</label><textarea name="sum"></textarea><label>Link da fonte (https)</label><input name="url"><label>Nome da fonte</label><input name="src" maxlength="60"><label>Categoria</label><select name="cat">${Object.entries(NC).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join('')}</select>`,f=>W(async()=>{if(!/^https:\/\//.test(f.url.trim()))throw myErr('O link precisa começar com https://');await DB.doc('news/'+nid()).set({t:Date.now(),title:f.title.trim(),sum:f.sum.trim(),url:f.url.trim(),src:f.src.trim(),cat:f.cat})}));return}
+if(a==='delnews'&&OWN&&NEWS_FORM){W(()=>DB.doc('news/'+v).delete());return}
+if(a==='newsimg'&&OWN){dlg('Imagem da notícia',`<input name="img" type="file" accept="image/*">`,f=>W(async()=>{const im=await putImg(f.img,1000);if(!im)throw myErr('Escolha uma imagem.');await DB.doc('news/'+v).update({img:im})}),[],'Salvar');return}
+if(!need())return;
+if(a==='newpost')dlg('Novo post',`<label>Título</label><input name="title" maxlength="120">${catSel()}<label>Texto</label><textarea name="body"></textarea><label>Imagem (opcional)</label><input name="img" type="file" accept="image/*"><label>Vídeo (opcional, até 20 MB)</label><input name="vid" type="file" accept="video/*">`,f=>W(async()=>{const id=nid(),img=await putImg(f.img,1000),vid=await putVid(f.vid),o={t:Date.now(),by:ME,uid:UID,cat:f.cat,title:f.title.trim(),body:f.body.trim()};if(img)o.img=img;if(vid)o.vid=vid;await DB.doc('posts/'+id).set(o);go('post-'+id)}),['title','body']);
+else if(a==='newgroup')dlg('Novo grupo',`<label>Nome do grupo</label><input name="name" maxlength="60"><label>Descrição</label><input name="desc" maxlength="120">${catSel()}<label>Tipo do grupo</label><select name="kind"><option value="open">Aberto: qualquer pessoa entra</option><option value="closed">Fechado: só entra com senha</option></select><label>Senha (obrigatória no grupo fechado)</label><input name="gpw" type="password" maxlength="40" autocomplete="new-password">`,f=>W(()=>mkGroup(f)),['name','desc']);
+else if(a==='editp'){const pr=R.profiles.find(p=>p.id===UID)||{};dlg('Editar perfil',`<label>Foto de perfil</label><input name="pic" type="file" accept="image/*"><label>Descrição (até 200 caracteres)</label><textarea name="bio" maxlength="200">${esc(pr.bio||'')}</textarea><label class="lb"><input type="checkbox" name="anon" style="width:auto" ${pr.anon?'checked':''}> Conta anônima: esconder meu nome e minha foto dos outros usuários</label>`,f=>W(async()=>{const o={bio:(f.bio||'').trim().slice(0,200),anon:!!f.anon},pc=await putImg(f.pic,256);if(pc)o.pic=pc;await DB.doc('profiles/'+UID).update(o)}),[],'Salvar')}
+else if(a==='report')dlg('Denunciar post',`<label>Motivo</label><select name="reason"><option>Spam ou propaganda</option><option>Ofensa, ódio ou assédio</option><option>Conteúdo sexual</option><option>Violência ou conteúdo perturbador</option><option>Outro</option></select><label>Detalhes (opcional)</label><textarea name="note" maxlength="300"></textarea>`,f=>W(async()=>{const ref=DB.doc('reports/'+UID),g=await ref.get(),o=g.exists?g.data():{};o.rb=ME;o.items=o.items||{};o.items[v]={reason:f.reason,note:(f.note||'').trim().slice(0,300),t:Date.now()};await ref.set(o);toast('Denúncia enviada. Obrigado!')}),['reason'],'Enviar denúncia');
+else if(a==='dismiss'&&OWN)W(async()=>{for(const d of R.reports){if(d.items&&d.items[v]){const it={...d.items};delete it[v];await DB.doc('reports/'+d.id).set({rb:d.rb,items:it})}}});
+else if(a==='delpost')dlg('Excluir post','<p style="margin:0">Tem certeza? Essa ação não pode ser desfeita.</p>',()=>W(async()=>{await DB.doc('posts/'+v).delete();go('home')}),[],'Excluir');
+else if(a==='delgroup')dlg('Excluir grupo','<p style="margin:0">Tem certeza? O grupo e todas as mensagens dele serão apagados.</p>',()=>W(async()=>{const g=R.groups.find(x=>x.id===v);if(g)await delGroup(g);go('grupos')}),[],'Excluir');
+else if(a==='block')W(async()=>{await DB.collection('data/users/'+UID).doc('blocks').set({list:[...new Set([...blocked(),v])]});await DB.doc('follows/'+UID).set({list:myF().filter(x=>x!==v)});toast('Usuário bloqueado.')});
+else if(a==='unblock')W(()=>DB.collection('data/users/'+UID).doc('blocks').set({list:blocked().filter(x=>x!==v)}));
+else if(a==='newquiz'){QB=null;go('criarquiz')}
+else if(a==='qadd'){QB.qs.push(qbNew());render()}
+else if(a==='qdel'){QB.qs.splice(+v,1);render()}
+else if(a==='qpub'){const er=$('#qerr');if(!QB.title.trim()||QB.qs.length<3||!QB.qs.every(x=>x.q.trim()&&x.o.every(o=>o.trim()))){er.textContent='Preencha o título, ao menos 3 perguntas e as 4 alternativas de cada uma.';return}er.textContent='';
+W(async()=>{await DB.doc('quizzes/'+nid()).set({t:Date.now(),by:ME,uid:UID,title:QB.title.trim(),cat:QB.cat,qs:QB.qs.map(x=>({q:x.q.trim(),o:x.o.map(o=>o.trim()),a:x.a}))});QB=null;go('jogos')})}
+else if(a==='join')W(()=>DB.doc('gm/'+v+'-'+UID).set({g:v,u:ME,uid:UID}));
+else if(a==='leave')W(()=>DB.doc('gm/'+v+'-'+UID).delete());
+else if(a==='follow')W(()=>DB.doc('follows/'+UID).set({list:[...new Set([...myF(),v])]}));
+else if(a==='unfollow')W(()=>DB.doc('follows/'+UID).set({list:myF().filter(x=>x!==v)}))});
+
+document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(!k)return;e.preventDefault();
+if(k==='login'||k==='reg'||k==='forgot'||k==='recover'){const d=Object.fromEntries(new FormData(f)),er=$('#err'),em=(d.e||'').trim().toLowerCase(),u=(d.u||'').trim(),p=d.p||'',a=age(d.d),err=m=>{er.textContent=m};
+try{
+if(k==='login'){if(!EM.test(em))return err('Digite um e-mail válido.');if(!p)return err('Digite sua senha.');if(!d.ok)return err('Aceite os termos de uso para continuar.');
+err('Entrando...');const {error}=await sb.auth.signInWithPassword({email:em,password:p});if(error)return err('E-mail ou senha incorretos.');location.hash='home';location.reload()}
+else if(k==='reg'){if(!/^[A-Za-z0-9]{3,20}$/.test(u))return err('Use de 3 a 20 letras ou números no apelido, sem espaços.');if(!EM.test(em))return err('Digite um e-mail válido.');if(!pwOk(p))return err('A senha precisa ter 8 ou mais caracteres, com letras e números.');if(p!==d.p2)return err('As senhas não conferem.');if(a<0||a>120)return err('Informe uma data de nascimento válida.');if(a<15)return err('Você precisa ter pelo menos 15 anos para criar uma conta.');if(!d.ok)return err('Aceite os termos de uso para continuar.');
+err('Criando conta...');const ex=await DB.collection('profiles').where('lname','==',U(u)).get();if(ex.docs.length)return err('Esse apelido já está em uso.');
+const {data,error}=await sb.auth.signUp({email:em,password:p,options:{data:{nick:u}}});if(error)return err(/regist/i.test(error.message)?'Esse e-mail já tem conta. Toque em Já tenho conta.':'Não foi possível criar a conta. Tente de novo.');
+if(!data.session){AV='login';render();$('#err').textContent='Enviamos um e-mail para confirmar sua conta. Confirme e depois entre.';return}
+location.hash='home';location.reload()}
+else if(k==='forgot'){if(!EM.test(em))return err('Digite um e-mail válido.');err('Enviando...');const rs=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});if(rs.error)return err(/rate|limit|seconds/i.test(rs.error.message)?'Muitos pedidos seguidos. Espere alguns minutos e tente de novo.':'Não foi possível enviar o link agora. Tente de novo.');RMSG='Se existir uma conta com esse e-mail, enviamos um link para redefinir a senha. Confira também a caixa de spam.';render()}
+else{if(!pwOk(p))return err('A senha precisa ter 8 ou mais caracteres, com letras e números.');if(p!==d.p2)return err('As senhas não conferem.');
+err('Salvando...');const v2=await sb.auth.updateUser({password:p});if(v2.error)return err('Não foi possível salvar a nova senha. Peça um novo link.');REC=false;location.hash='home';location.reload()}
+}catch(x){err('Não foi possível concluir agora. Tente de novo.')}
+return}
+if(!need())return;
+if(k==='gjoin'){const g=R.groups.find(x=>x.id===f.dataset.id),er=$('#gerr'),pw=f.t.value;if(!g||!pw)return;er.textContent='Verificando...';try{er.textContent=(await joinClosed(g,pw))?'':'Senha incorreta.'}catch(x){er.textContent='Não foi possível entrar agora. Tente de novo.'}return}
+const v=f.t.value.trim(),file=f.im&&f.im.files[0];if(!v&&!file)return;const t=Date.now(),id=f.dataset.id;
+if(k==='nd'){const pf=R.profiles.find(p=>p.lname===U(v)),er=$('#nderr');
+if(!pf||pf.id===UID||pf.anon){er.textContent=pf&&pf.id===UID?'Você não pode conversar consigo mesmo.':'Usuário não encontrado.';return}
+go('msg-'+pf.lname);return}
+let img='',vid='';try{if(file&&/^video\//.test(file.type))vid=await putVid(file);else img=await putImg(file,900)}catch(e){toast(e&&e.my?e.message:'Não foi possível enviar o arquivo.');return}
+f.t.value='';if(f.im){f.im.value='';f.querySelector('.att').classList.remove('has')}
+const ex=img?{img}:vid?{vid}:{};
+W(async()=>{
+if(k==='c')await DB.doc('comments/'+nid()).set({post:id,by:ME,t,txt:v});
+else if(k==='g')await DB.doc('gmsgs/'+nid()).set({g:id,by:ME,t,txt:v,...ex});
+else if(k==='d')await DB.doc('dms/'+nid()).set({a:U(ME),b:id,au:UID,bu:(R.profiles.find(p=>p.lname===id)||{}).id||'',by:ME,to:(R.profiles.find(p=>p.lname===id)||{}).name||id,t,txt:v,...ex})})});
+
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k||!QB)return;const i=+t.dataset.i,j=+t.dataset.j;
+if(k==='title')QB.title=t.value;else if(k==='cat')QB.cat=t.value;else if(k==='q')QB.qs[i].q=t.value;else if(k==='o')QB.qs[i].o[j]=t.value;else if(k==='a')QB.qs[i].a=j});
+document.addEventListener('change',e=>{const i=e.target;if(i.name==='im')i.closest('.att').classList.toggle('has',!!i.files.length)});
+addEventListener('hashchange',()=>{const r=location.hash.slice(1).split('-')[0];if(r==='cadastro')AV='reg';else if(r==='conta')AV='login';if(r==='quiz')QP=null;if(location.hash){RERR=false;RMSG=''}render();scrollTo(0,0)});
+
+function paintStars(n){MYS=n;document.querySelectorAll('#stars button').forEach(b=>b.classList.toggle('on',+b.dataset.s<=n))}
+$('#stars').addEventListener('click',e=>{const b=e.target.closest('button');if(b)paintStars(+b.dataset.s)});
+function drawFb(){
+const v=R.ratings.map(d=>+d.stars).filter(n=>n>=1&&n<=5),s=$('#fbSum');
+if(!DB)s.textContent=ready?'As avaliações aparecem para quem está com a conta conectada.':'Carregando avaliações...';
+else if(!v.length)s.textContent='Ainda sem avaliações. Seja o primeiro!';
+else{const a=v.reduce((x,y)=>x+y,0)/v.length,r=Math.round(a);s.textContent=`${'★'.repeat(r)}${'☆'.repeat(5-r)} ${a.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})} de 5 · ${v.length} ${v.length===1?'avaliação':'avaliações'}`}
+const can=!!(DB&&UID&&CW);$('#fbF').hidden=!can;
+if(ready&&!can)$('#fbMsg').textContent='Entre na sua conta para enviar feedback.';
+const o=$('#fbOwn');o.hidden=!OWN;
+if(OWN)o.innerHTML=`<details open><summary><b>Só você vê: ${R.fb.length} feedback(s)</b></summary>${R.fb.map(d=>{const n=clamp(d.stars);return `<div class="cm"><b>${'★'.repeat(n)}${'☆'.repeat(5-n)}</b> <small>${esc(d.by||'anônimo')} · ${ago(+d.t||0)}</small>${[['Gostou',d.good],['Não gostou',d.bad],['Quer ver',d.wish]].filter(r=>r[1]).map(r=>`<p><b>${r[0]}:</b> ${esc(r[1])}</p>`).join('')}</div>`}).join('')||'<p class="empty">Nenhum feedback ainda.</p>'}</details>`}
+$('#fbF').addEventListener('submit',async e=>{e.preventDefault();const form=e.target,msg=$('#fbMsg');
+if(!MYS){msg.textContent='Escolha uma nota de 1 a 5 estrelas.';return}
+const btn=$('#fbBtn'),t=Date.now();btn.disabled=true;
+try{await DB.doc('ratings/'+UID).set({stars:MYS,t});
+await DB.doc('feedback/'+UID).set({stars:MYS,good:form.good.value.trim(),bad:form.bad.value.trim(),wish:form.wish.value.trim(),by:ME||'',t});
+msg.textContent='Obrigado! Seu feedback foi enviado.';btn.textContent='Atualizar feedback'}
+catch(err){msg.textContent='Não foi possível enviar agora. Tente novamente.'}
+btn.disabled=false});
+
+async function init(){
+try{const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);DB=db;if(u){UID=await u.id();OWN=await u.isOwner();CW=(await u.can('data.write'))!==false;try{LOGGED=localStorage.getItem('mn.ok.'+UID)==='1'}catch(e2){}}}catch(e){}
+ready=true;
+try{AS=await claude.use('assets')}catch(e){}
+if(!DB){refresh();return}
+['posts','comments','groups','gm','gmsgs','profiles','follows','ratings','news','quizzes'].forEach(n=>sub(n,DB.collection(n)));
+if(OWN){sub('fb',DB.collection('feedback').orderBy('t','desc'));sub('reports',DB.collection('reports'))}
+if(UID)sub('blk',DB.collection('data/users/'+UID));
+refresh();
+if(UID&&CW){try{const me=await DB.doc('feedback/'+UID).get();if(me.exists){const d=me.data(),form=$('#fbF');paintStars(clamp(d.stars));form.good.value=d.good||'';form.bad.value=d.bad||'';form.wish.value=d.wish||'';$('#fbBtn').textContent='Atualizar feedback'}}catch(e){}}}
+try{if(localStorage.getItem('mn.fb')==='0')setFb(false)}catch(e){}
+if(location.hash==='#cadastro')AV='reg';if(RERR)AV='forgot';if(REC)AV='recover';render();init();
+</script>
+</body>
+</html>
