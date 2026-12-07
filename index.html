@@ -133,7 +133,7 @@ footer{margin-top:36px;padding:24px 0 96px;border-top:1px solid var(--border);co
 <label class="lb">O que gostaria de ver no site?</label><textarea name="wish" maxlength="1000"></textarea>
 <p class="meta">Seu texto é privado: só o dono do site vê. Publicamente aparecem apenas a quantidade de avaliações e a nota média.</p><button class="btn" id="fbBtn">Enviar feedback</button></form>
 <p class="meta" id="fbMsg"></p><div id="fbOwn" hidden></div></div></div></section>
-<footer><div class="wrap"><span id="meN"></span></div></footer>
+<footer><div class="wrap"><p style="margin:0 0 12px"><button class="btn" data-act="pix">Apoie o site com um Pix</button></p><span id="meN"></span></div></footer>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -207,6 +207,7 @@ const top=[...R.groups].sort((a,b)=>mem(b).length-mem(a).length).slice(0,3);
 return `<div class="chips"><button class="chip ${F?'':'on'}" data-act="filter" data-v="">Tudo</button>${Object.entries(CATS).map(([k,c])=>`<button class="chip ${F===k?'on':''}" data-act="filter" data-v="${k}">${c[0]}</button>`).join('')}</div>
 <div class="layout"><div><h2>Tópicos recentes</h2><div class="panel">${l.map(card).join('')||'<p class="empty">Nenhum post ainda. Seja o primeiro a publicar!</p>'}</div></div>
 <aside>${ME?'':'<div class="panel join"><h3>Participe</h3><p>Cadastre-se para publicar, comentar e conversar com a galera.</p><a class="btn" href="#conta">Entrar ou cadastrar</a></div>'}
+<div class="panel"><h3>Apoie o site</h3><p style="font-size:.88rem;margin:0 0 10px">O Multiverso Nerd é gratuito e feito por fãs. Ajude a mantê-lo no ar com um Pix de qualquer valor.</p><button class="btn" data-act="pix">Apoiar com Pix</button></div>
 <div class="panel"><h3>Grupos em alta</h3>${top.map(g=>`<p style="margin:0 0 8px"><a href="#grupo-${g.id}"><b>${esc(g.name)}</b></a><br><span class="meta">${mem(g).length} membros</span></p>`).join('')||'<p class="meta" style="margin:0">Nenhum grupo ainda.</p>'}</div>
 </aside></div>`}
 
@@ -357,6 +358,9 @@ if(file.size>20*1024*1024)throw myErr('O vídeo pode ter no máximo 20 MB.');
 if(!AS)throw myErr('O envio de vídeos não está disponível neste acesso.');
 try{return (await AS.upload(new Blob([file],{type:/webm/.test(file.type)?'video/webm':'video/mp4'}))).id}catch(e){throw myErr('Não foi possível enviar o vídeo agora.')}}
 function setFb(o){$('#fbBody').hidden=!o;const b=$('#fbTg');b.textContent=o?'Minimizar':'Expandir';b.setAttribute('aria-expanded',o);try{localStorage.setItem('mn.fb',o?'1':'0')}catch(e){}}
+const PIX='6a4666d4-73e9-492b-bf9a-d1bdb5b6e7cf';
+function showPix(){const d=$('#dlg');d.innerHTML=`<h3>Apoie o Multiverso Nerd</h3><p style="margin:0 0 10px;font-size:.9rem">O site é gratuito e feito por fãs. Se quiser ajudar a mantê-lo no ar, faça um Pix de qualquer valor para a chave abaixo: abra o app do seu banco, escolha Pix, pagar com chave Pix e cole. O apoio é voluntário.</p><div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;font-family:monospace;font-size:.85rem;word-break:break-all">${PIX}</div><p class="meta" id="pixm" style="margin:8px 0 0">Chave Pix aleatória.</p><div class="row"><button type="button" class="btn ghost" id="dx">Fechar</button><button type="button" class="btn" data-act="pixcopy">Copiar chave</button></div>`;$('#dx').onclick=()=>d.close();d.showModal()}
+async function copyPix(){let ok=false;try{await navigator.clipboard.writeText(PIX);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=PIX;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(x){}}const m=$('#pixm');if(m)m.textContent=ok?'Chave copiada! Agora é só colar no app do seu banco.':'Não deu para copiar. Toque e segure na chave para copiar.'}
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3500)}
 async function W(fn){try{await fn()}catch(e){toast(e&&e.my?e.message:'Não foi possível salvar agora. Tente de novo.')}}
 function need(){if(!DB||!UID||!CW||!ME){go('conta');return false}return true}
@@ -376,6 +380,8 @@ if(a==='av'){AV=v;RMSG='';render();return}
 if(a==='terms'){showTerms();return}
 if(a==='logout'){setLog(false);go('home');return}
 if(a==='fbtoggle'){setFb($('#fbBody').hidden);return}
+if(a==='pix'){showPix();return}
+if(a==='pixcopy'){copyPix();return}
 if(a==='nfilter'){NF=v;render();return}
 if(a==='atab'){AT=v;render();return}
 if(a==='qans'){const q=QP&&R.quizzes.find(x=>x.id===QP.id);if(q&&QP.sel<0){QP.sel=+v;if(+v===q.qs[QP.i].a)QP.s++;render()}return}
@@ -473,5 +479,3 @@ if(location.hash==='#cadastro')AV='reg';if(RERR)AV='forgot';if(REC)AV='recover';
 </script>
 </body>
 </html>
-
-
