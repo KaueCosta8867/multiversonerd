@@ -263,12 +263,21 @@ const NEWS_FORM=true;
 const NC={cinema:['Cinema','#e62429'],hq:['HQ','#f0a500'],animacao:['Animação','#1d6ff2'],bastidores:['Bastidores','#8b3fd9'],polemica:['Polêmicas','#d6202f']};
 let NF='',QP=null,QB=null,AT='reports';
 const qbNew=()=>({q:'',o:['','','',''],a:0});
+const IMGF='<label>Imagem (opcional)</label><input name="img" type="file" accept="image/*">';
+const newsForm=n=>`<label>Título</label><input name="title" maxlength="140" value="${esc(n.title||'')}"><label>Resumo</label><textarea name="sum">${esc(n.sum||'')}</textarea><label>Link da fonte (https)</label><input name="url" value="${esc(n.url||'')}"><label>Nome da fonte</label><input name="src" maxlength="60" value="${esc(n.src||'')}"><label>Categoria</label><select name="cat">${Object.entries(NC).map(([k,c])=>`<option value="${k}" ${n.cat===k?'selected':''}>${c[0]}</option>`).join('')}</select><label>Link de afiliado (opcional, https)</label><input name="aff" value="${esc(n.aff||'')}"><label>Texto do botão de afiliado (ex.: Comprar na Amazon)</label><input name="afft" maxlength="40" value="${esc(n.afft||'')}">`;
+async function saveNews(f,id,old){const t=x=>(x||'').trim();
+if(!/^https:\/\//.test(t(f.url)))throw myErr('O link da fonte precisa começar com https://');
+if(t(f.aff)&&!/^https:\/\//.test(t(f.aff)))throw myErr('O link de afiliado precisa começar com https://');
+const o={title:t(f.title),sum:t(f.sum),url:t(f.url),src:t(f.src),cat:f.cat,aff:t(f.aff),afft:t(f.afft)};
+if(!o.title||!o.sum)throw myErr('Preencha título e resumo.');
+const im=await putImg(f.img,1000);if(im)o.img=im;
+if(old)await DB.doc('news/'+id).update(o);else await DB.doc('news/'+id).set({t:Date.now(),...o})}
 function vNews(){
 const l=R.news.filter(n=>!NF||n.cat===NF).sort((a,b)=>b.t-a.t);
 const up=R.news.length?new Date(Math.max(...R.news.map(n=>+n.t||0))).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}):'';
 return `<h2>Notícias</h2><p class="meta" style="margin:-6px 0 12px">Resumos do mundo dos super-heróis, com link para a fonte.${up?' Atualizado em '+up+'.':''}</p>
 <div class="chips" style="margin-bottom:12px"><button class="chip ${NF?'':'on'}" data-act="nfilter" data-v="">Tudo</button>${Object.entries(NC).map(([k,c])=>`<button class="chip ${NF===k?'on':''}" data-act="nfilter" data-v="${k}">${c[0]}</button>`).join('')}</div>
-${l.map(n=>{const c=NC[n.cat]||NC.cinema;return `<article class="panel nw" style="--c:${c[1]}"><span class="tag">${c[0]}</span><h3>${esc(n.title)}</h3><p>${esc(n.sum)}</p>${pic(n)}${/^https:\/\//.test(n.url||'')?`<a class="src" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.src||'Fonte')} ↗</a>`:''}</article>`}).join('')||'<p class="empty">Nenhuma notícia ainda.</p>'}`}
+${l.map(n=>{const c=NC[n.cat]||NC.cinema;return `<article class="panel nw" style="--c:${c[1]}"><span class="tag">${c[0]}</span><h3>${esc(n.title)}</h3><p>${esc(n.sum)}</p>${pic(n)}${/^https:\/\//.test(n.url||'')?`<a class="src" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.src||'Fonte')} ↗</a>`:''}${/^https:\/\//.test(n.aff||'')?` <a class="src" style="margin-left:14px;font-weight:700" href="${esc(n.aff)}" target="_blank" rel="sponsored noopener noreferrer">${esc(n.afft||'Onde comprar')} ↗</a><div class="meta" style="margin-top:4px">Link de afiliado: o site pode receber uma comissão, sem custo extra para você.</div>`:''}</article>`}).join('')||'<p class="empty">Nenhuma notícia ainda.</p>'}`}
 
 function vQuizzes(){const l=R.quizzes.filter(q=>!isB(q.by)).sort((a,b)=>b.t-a.t);
 return `<h2>Quiz <button class="btn" data-act="newquiz">+ Criar quiz</button></h2><p class="meta" style="margin:-6px 0 12px">Teste seus conhecimentos ou crie um quiz para a galera jogar.</p><div class="panel">${l.map(q=>{const c=ct(q.cat);return `<a class="topic" href="#quiz-${q.id}" style="--c:${c[1]}"><div class="av">?</div><div><h4><span class="tag">${c[0]}</span>${esc(q.title)}</h4><span>por ${esc(dn(q.by))} · ${q.qs.length} perguntas</span></div><div class="count">Jogar</div></a>`}).join('')||'<p class="empty">Nenhum quiz ainda. Crie o primeiro!</p>'}</div>`}
@@ -296,7 +305,7 @@ const h3=t=>`<h3 style="margin:14px 16px 0;font-size:1rem">${t}</h3>`;
 const none=t=>`<p class="empty">${t}</p>`;
 const B={
 reports:repHtml(rp),
-news:`<div style="padding:12px 16px;border-bottom:1px solid var(--border)"><button class="btn" data-act="newnews">+ Nova notícia</button></div>`+([...R.news].sort((a,b)=>b.t-a.t).map(n=>row(esc(n.title),esc((NC[n.cat]||NC.cinema)[0]),`<button class="lnk" data-act="newsimg" data-v="${n.id}">${n.img?'trocar imagem':'adicionar imagem'}</button><button class="lnk" data-act="delnews" data-v="${n.id}">remover</button>`,pic(n))).join('')||none('Nenhuma notícia.')),
+news:`<div style="padding:12px 16px;border-bottom:1px solid var(--border)"><button class="btn" data-act="newnews">+ Nova notícia</button></div>`+([...R.news].sort((a,b)=>b.t-a.t).map(n=>row(esc(n.title),esc((NC[n.cat]||NC.cinema)[0]),`<button class="lnk" data-act="editnews" data-v="${n.id}">editar</button><button class="lnk" data-act="newsimg" data-v="${n.id}">${n.img?'trocar imagem':'adicionar imagem'}</button><button class="lnk" data-act="delnews" data-v="${n.id}">remover</button>`,pic(n))).join('')||none('Nenhuma notícia.')),
 fb:fbList(),
 content:h3('Posts recentes')+([...R.posts].sort((a,b)=>b.t-a.t).slice(0,30).map(p=>row(esc(p.title),`por ${esc(p.by)} · ${ago(p.t)}`,`<a class="lnk" href="#post-${p.id}">Ver</a><button class="lnk" data-act="delpost" data-v="${p.id}">Excluir post</button>`)).join('')||none('Nenhum post.'))
 +h3('Comentários recentes')+([...R.comments].sort((a,b)=>b.t-a.t).slice(0,30).map(c=>row(esc(c.by),ago(c.t),`<button class="lnk" data-act="delcomment" data-v="${c.id}">Excluir comentário</button>`,`<p style="margin:2px 0 0;white-space:pre-wrap">${esc(c.txt)}</p>`)).join('')||none('Nenhum comentário.'))
@@ -387,7 +396,8 @@ if(a==='atab'){AT=v;render();return}
 if(a==='qans'){const q=QP&&R.quizzes.find(x=>x.id===QP.id);if(q&&QP.sel<0){QP.sel=+v;if(+v===q.qs[QP.i].a)QP.s++;render()}return}
 if(a==='qnext'){const q=QP&&R.quizzes.find(x=>x.id===QP.id);if(q){if(QP.i+1<q.qs.length){QP.i++;QP.sel=-1}else QP.done=true;render()}return}
 if(a==='qagain'){QP=null;render();return}
-if(a==='newnews'&&OWN&&NEWS_FORM){dlg('Nova notícia',`<label>Título</label><input name="title" maxlength="140"><label>Resumo</label><textarea name="sum"></textarea><label>Link da fonte (https)</label><input name="url"><label>Nome da fonte</label><input name="src" maxlength="60"><label>Categoria</label><select name="cat">${Object.entries(NC).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join('')}</select>`,f=>W(async()=>{if(!/^https:\/\//.test(f.url.trim()))throw myErr('O link precisa começar com https://');await DB.doc('news/'+nid()).set({t:Date.now(),title:f.title.trim(),sum:f.sum.trim(),url:f.url.trim(),src:f.src.trim(),cat:f.cat})}));return}
+if(a==='newnews'&&OWN&&NEWS_FORM){dlg('Nova notícia',newsForm({})+IMGF,f=>W(()=>saveNews(f,nid(),false)),['title','sum','url'],'Publicar');return}
+if(a==='editnews'&&OWN){const n=R.news.find(x=>x.id===v)||{};dlg('Editar notícia',newsForm(n)+IMGF,f=>W(()=>saveNews(f,v,true)),['title','sum','url'],'Salvar');return}
 if(a==='delnews'&&OWN&&NEWS_FORM){W(()=>DB.doc('news/'+v).delete());return}
 if(a==='newsimg'&&OWN){dlg('Imagem da notícia',`<input name="img" type="file" accept="image/*">`,f=>W(async()=>{const im=await putImg(f.img,1000);if(!im)throw myErr('Escolha uma imagem.');await DB.doc('news/'+v).update({img:im})}),[],'Salvar');return}
 if(!need())return;
